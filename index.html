@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRISM — студия цифровых продуктов и 3D-опыта</title>
+<meta name="description" content="PRISM проектирует сайты, интерфейсы и интерактивные 3D-сцены, которые превращают идеи в осязаемые цифровые продукты.">
+<meta name="theme-color" content="#08080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpolygon points='24,3 45,16 37,44 11,44 3,16' fill='%237c5cff'/%3E%3Cpolygon points='24,3 45,16 24,24' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+<!-- ===== Прелоадер ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">PRISM</div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ===== Кастомный курсор ===== -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ===== Шапка ===== -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a href="#top" class="nav__logo" data-cursor="link">PRISM<span class="nav__logo-dot">.</span></a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#capabilities" data-nav data-cursor="link">Возможности</a>
+      <a href="#viewer" data-nav data-cursor="link">Продукт</a>
+      <a href="#process" data-nav data-cursor="link">Процесс</a>
+      <a href="#work" data-nav data-cursor="link">Работы</a>
+      <a href="#contact" data-nav data-cursor="link">Контакты</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="link">Обсудить проект</a>
+      <button class="nav__burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="hero">
+    <canvas class="hero__canvas" id="heroCanvas"></canvas>
+    <div class="hero__vignette"></div>
+
+    <div class="container hero__content">
+      <p class="eyebrow reveal">Студия цифровых продуктов</p>
+      <h1 class="hero__title">
+        <span class="reveal" style="--d:0">Мы придаём</span>
+        <span class="reveal" style="--d:1">идеям</span>
+        <span class="reveal hero__title--gradient" style="--d:2">осязаемую форму</span>
+      </h1>
+      <p class="hero__desc reveal" style="--d:3">Проектируем сайты, интерфейсы и 3D-опыты, которые не просто эффектно выглядят — а работают на результат бизнеса.</p>
+      <div class="hero__actions reveal" style="--d:4">
+        <a href="#contact" class="btn btn--primary" data-cursor="link">Начать проект</a>
+        <a href="#work" class="btn btn--outline" data-cursor="link">Смотреть работы</a>
+      </div>
+    </div>
+
+    <div class="hero__chips" aria-hidden="true">
+      <div class="chip chip--1"><strong>150+</strong><span>проектов</span></div>
+      <div class="chip chip--2"><strong>12 лет</strong><span>на рынке</span></div>
+      <div class="chip chip--3"><strong>36</strong><span>специалистов</span></div>
+    </div>
+
+    <button class="scroll-cue" id="scrollCue" data-cursor="link" aria-label="Прокрутить вниз">
+      <span></span>Прокрутите
+    </button>
+  </section>
+
+  <!-- ===== Бегущая строка ===== -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Продуктовый дизайн</span><i>•</i><span>WebGL</span><i>•</i><span>Motion-дизайн</span><i>•</i>
+      <span>Брендинг</span><i>•</i><span>3D-визуализация</span><i>•</i><span>UX-исследования</span><i>•</i>
+      <span>Дизайн-системы</span><i>•</i><span>Интерактив</span><i>•</i>
+      <span>Продуктовый дизайн</span><i>•</i><span>WebGL</span><i>•</i><span>Motion-дизайн</span><i>•</i>
+      <span>Брендинг</span><i>•</i><span>3D-визуализация</span><i>•</i><span>UX-исследования</span><i>•</i>
+      <span>Дизайн-системы</span><i>•</i><span>Интерактив</span><i>•</i>
+    </div>
+  </section>
+
+  <!-- ===== Возможности ===== -->
+  <section class="section capabilities" id="capabilities">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal">Возможности</p>
+        <h2 class="reveal">Всё, что нужно для запуска сильного цифрового продукта</h2>
+      </div>
+
+      <div class="cap-grid">
+        <article class="cap-card reveal" data-tilt style="--d:0">
+          <span class="cap-card__num">01</span>
+          <span class="cap-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="24" height="24" rx="4"/><rect x="16" y="16" width="24" height="24" rx="4"/></svg>
+          </span>
+          <h3>Продуктовый дизайн</h3>
+          <p>От исследования и гипотез до UI-кита — проектируем интерфейсы, которыми удобно пользоваться.</p>
+        </article>
+
+        <article class="cap-card reveal" data-tilt style="--d:1">
+          <span class="cap-card__num">02</span>
+          <span class="cap-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 4 L42 14 V34 L24 44 L6 34 V14 Z"/><path d="M24 4 V24 M24 24 L42 14 M24 24 L6 14"/></svg>
+          </span>
+          <h3>3D и motion</h3>
+          <p>WebGL-сцены, интерактивная графика и анимация бренда, которые запоминаются с первого кадра.</p>
+        </article>
+
+        <article class="cap-card reveal" data-tilt style="--d:2">
+          <span class="cap-card__num">03</span>
+          <span class="cap-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 14 L6 24 L16 34 M32 14 L42 24 L32 34 M27 10 L21 38"/></svg>
+          </span>
+          <h3>Разработка</h3>
+          <p>Быстрые и отзывчивые интерфейсы на современном стеке — с вниманием к производительности.</p>
+        </article>
+
+        <article class="cap-card reveal" data-tilt style="--d:3">
+          <span class="cap-card__num">04</span>
+          <span class="cap-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6 L44 18 L24 30 L4 18 Z"/><path d="M4 26 L24 38 L44 26 M4 34 L24 44 L44 34"/></svg>
+          </span>
+          <h3>Дизайн-системы</h3>
+          <p>Масштабируемые библиотеки компонентов, которые ускоряют команду на годы вперёд.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 3D-вьюер продукта ===== -->
+  <section class="section viewer" id="viewer">
+    <div class="container viewer__grid">
+      <div class="viewer__text">
+        <p class="eyebrow reveal">Продукт в деталях</p>
+        <h2 class="reveal">Каждая форма продумана — потрогайте сами</h2>
+        <p class="viewer__desc reveal">Это интерактивная 3D-сцена на Three.js: перетаскивайте объект мышью или пальцем и переключайте материалы, чтобы почувствовать, как мы работаем со светом, формой и деталью.</p>
+
+        <div class="viewer__tabs reveal" id="presetTabs" role="tablist" aria-label="Выбор материала">
+          <button class="viewer__tab is-active" data-preset="crystal" data-cursor="link" role="tab" aria-selected="true">Кристалл</button>
+          <button class="viewer__tab" data-preset="flow" data-cursor="link" role="tab" aria-selected="false">Поток</button>
+          <button class="viewer__tab" data-preset="core" data-cursor="link" role="tab" aria-selected="false">Ядро</button>
+        </div>
+
+        <ul class="viewer__list reveal">
+          <li>Физически корректные материалы и отражения окружения</li>
+          <li>60 кадров/с даже на слабых устройствах</li>
+          <li>Автовращение с плавным откликом на взаимодействие</li>
+        </ul>
+      </div>
+
+      <div class="viewer__stage reveal">
+        <div class="viewer-frame" id="viewerFrame">
+          <canvas id="viewerCanvas"></canvas>
+          <span class="viewer-hint" id="viewerHint">Потяните, чтобы повернуть</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Процесс ===== -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal">Процесс</p>
+        <h2 class="reveal">Как мы доводим идею до запуска</h2>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__num">01</span>
+          <div class="timeline__body">
+            <h3>Погружение</h3>
+            <p>Изучаем рынок, продукт и аудиторию, чтобы найти точку роста и сформулировать задачу.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__num">02</span>
+          <div class="timeline__body">
+            <h3>Концепция</h3>
+            <p>Формируем визуальный язык, архитектуру интерфейса и ключевые сценарии взаимодействия.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__num">03</span>
+          <div class="timeline__body">
+            <h3>Прототип и 3D</h3>
+            <p>Собираем интерактивные сцены и кликабельные макеты — тестируем на реальных пользователях.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__num">04</span>
+          <div class="timeline__body">
+            <h3>Запуск и поддержка</h3>
+            <p>Доводим продукт до продакшена, следим за метриками и сопровождаем рост.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== Статистика ===== -->
+  <section class="section stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat reveal">
+          <span class="stat__num" data-target="120" data-suffix="+">0</span>
+          <span class="stat__label">Проектов запущено</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-target="98" data-suffix="%">0</span>
+          <span class="stat__label">Клиентов возвращаются</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-target="4.9" data-decimals="1">0</span>
+          <span class="stat__label">Средняя оценка</span>
+        </div>
+        <div class="stat reveal">
+          <span class="stat__num" data-target="36" data-suffix="">0</span>
+          <span class="stat__label">Специалистов в команде</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Отзывы ===== -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal">Отзывы</p>
+        <h2 class="reveal">Что говорят те, кто уже запустился</h2>
+      </div>
+
+      <div class="slider reveal" id="slider">
+        <div class="slider__track" id="sliderTrack">
+          <blockquote class="slide is-active">
+            <p>«PRISM переосмыслили наш продукт целиком — от логики интерфейса до 3D-презентации на сайте. Конверсия в заявку выросла почти вдвое».</p>
+            <footer><span class="slide__avatar">МК</span><div><strong>Мария Ковалёва</strong><span>CPO, Aurora Finance</span></div></footer>
+          </blockquote>
+          <blockquote class="slide">
+            <p>«Редкий случай, когда дизайн-команда одинаково сильна и в интерфейсах, и в 3D-графике. Сдали проект точно в срок, без компромиссов по качеству».</p>
+            <footer><span class="slide__avatar">ДС</span><div><strong>Дмитрий Соколов</strong><span>Основатель, Nimbus Cloud</span></div></footer>
+          </blockquote>
+          <blockquote class="slide">
+            <p>«Интерактивная 3D-сцена на главной стала визитной карточкой бренда — её пересылают друг другу даже те, кто не в теме дизайна».</p>
+            <footer><span class="slide__avatar">АЛ</span><div><strong>Анна Литвинова</strong><span>Head of Marketing, Lumen Retail</span></div></footer>
+          </blockquote>
+        </div>
+
+        <div class="slider__controls">
+          <button class="slider__arrow" id="sliderPrev" aria-label="Предыдущий отзыв" data-cursor="link">←</button>
+          <div class="slider__dots" id="sliderDots"></div>
+          <button class="slider__arrow" id="sliderNext" aria-label="Следующий отзыв" data-cursor="link">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Работы ===== -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow reveal">Работы</p>
+        <h2 class="reveal">Проекты, которыми мы гордимся</h2>
+      </div>
+
+      <div class="work-grid">
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#7c5cff;--g2:#22d3ee">
+          <span class="work-card__label">Aurora</span>
+          <div class="work-card__meta"><span class="tag">Продукт · UX/UI</span><h3>Aurora Finance</h3><p>Финтех-платформа для частных инвесторов</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#22d3ee;--g2:#7c5cff">
+          <span class="work-card__label">Nimbus</span>
+          <div class="work-card__meta"><span class="tag">Дизайн-система</span><h3>Nimbus Cloud</h3><p>SaaS-дашборд для управления инфраструктурой</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#ff5fa2;--g2:#7c5cff">
+          <span class="work-card__label">Vertex</span>
+          <div class="work-card__meta"><span class="tag">Mobile · Motion</span><h3>Vertex Run</h3><p>Приложение для беговых тренировок</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#7c5cff;--g2:#ff5fa2">
+          <span class="work-card__label">Lumen</span>
+          <div class="work-card__meta"><span class="tag">3D · Brand</span><h3>Lumen Retail</h3><p>Флагманский e-commerce с 3D-витриной</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#22d3ee;--g2:#ff5fa2">
+          <span class="work-card__label">Echo</span>
+          <div class="work-card__meta"><span class="tag">Motion · UI</span><h3>Echo Sound</h3><p>Аудио-стриминг с адаптивным плеером</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+        <a href="#contact" class="work-card reveal" data-tilt data-cursor="link" style="--g1:#ff5fa2;--g2:#22d3ee">
+          <span class="work-card__label">Orbit</span>
+          <div class="work-card__meta"><span class="tag">Web · 3D</span><h3>Orbit Travel</h3><p>Тревел-сервис с интерактивной картой</p></div>
+          <span class="work-card__arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Финальный CTA / Контакты ===== -->
+  <section class="section cta-final" id="contact">
+    <div class="container cta-final__grid">
+      <div class="cta-final__text reveal">
+        <p class="eyebrow">Начнём?</p>
+        <h2>Расскажите о своей идее — <span class="grad-text">обсудим за 30 минут</span></h2>
+        <p class="cta-final__desc">Ответим в течение одного рабочего дня и предложим формат сотрудничества под вашу задачу.</p>
+        <div class="cta-final__contacts">
+          <a href="mailto:hello@prism.studio" data-cursor="link">hello@prism.studio</a>
+          <a href="tel:+70000000000" data-cursor="link">+7 (000) 000-00-00</a>
+        </div>
+      </div>
+
+      <form class="cta-form reveal" id="ctaForm" novalidate>
+        <div class="cta-form__row">
+          <label>
+            <span>Имя</span>
+            <input type="text" name="name" required placeholder="Как к вам обращаться">
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@company.com">
+          </label>
+        </div>
+        <label>
+          <span>О проекте</span>
+          <textarea name="message" rows="4" required placeholder="Пара слов о задаче и сроках"></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary cta-form__submit" data-cursor="link">Отправить заявку</button>
+        <p class="cta-form__hint">Демо-форма: заявки никуда не отправляются, backend не подключён.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Подвал ===== -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <a href="#top" class="nav__logo" data-cursor="link">PRISM<span class="nav__logo-dot">.</span></a>
+      <p>Студия цифровых продуктов и 3D-опыта. Помогаем брендам говорить на языке будущего.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Telegram" data-cursor="link">TG</a>
+        <a href="#" aria-label="Dribbble" data-cursor="link">DR</a>
+        <a href="#" aria-label="Behance" data-cursor="link">BE</a>
+        <a href="#" aria-label="X" data-cursor="link">X</a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Навигация</h4>
+      <a href="#capabilities" data-cursor="link">Возможности</a>
+      <a href="#viewer" data-cursor="link">Продукт</a>
+      <a href="#process" data-cursor="link">Процесс</a>
+      <a href="#work" data-cursor="link">Работы</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Контакты</h4>
+      <a href="mailto:hello@prism.studio" data-cursor="link">hello@prism.studio</a>
+      <a href="tel:+70000000000" data-cursor="link">+7 (000) 000-00-00</a>
+      <span class="footer__addr">Москва, удалённо по миру</span>
+    </div>
+
+    <div class="footer__col footer__newsletter">
+      <h4>Рассылка</h4>
+      <p>Иногда пишем о дизайне и 3D. Без спама.</p>
+      <form class="footer__form" id="newsletterForm">
+        <input type="email" required placeholder="you@company.com" aria-label="Email для рассылки">
+        <button type="submit" aria-label="Подписаться" data-cursor="link">→</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer__bottom container">
+    <span>© 2026 PRISM Studio. Все права защищены.</span>
+    <div class="footer__legal">
+      <a href="#" data-cursor="link">Политика конфиденциальности</a>
+      <a href="#" data-cursor="link">Условия использования</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
